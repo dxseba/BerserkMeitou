@@ -15,11 +15,16 @@ static class BodyRegions
     /// <summary>The greaves' rim stands off the knee, so the skin under it must reach well down inside, or the gap between them shows.</summary>
     public const float KneeMargin = 0.6f;
 
+    /// <remarks>
+    /// The body's own neck goes with the body armour: her head brings a whole neck of its own down under the collar (to Y 15.9). Left showing, the
+    /// body's neck rim stayed while the skin under it was hidden, and the triangles between stretched into a strip under her jaw.
+    /// </remarks>
     /// <param name="bone">The point's heaviest bone.</param>
     /// <param name="margin">0 for the armour, <see cref="BodyMargin"/> for the body under it.</param>
     public static Region Of(string bone, float y, float margin)
     {
-        if (bone.Length == 0 || bone.Contains("Head") || bone.Contains("Neck")) return Region.None;
+        if (bone.Length == 0 || bone.Contains("Head")) return Region.None;
+        if (bone.Contains("Neck")) return margin > 0 ? Region.Torso : Region.None;
         return IsArm(bone) ? Region.Arms : ByHeight(y, margin);
     }
 
