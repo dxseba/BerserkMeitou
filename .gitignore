@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+meitou.local.json
+# Generated patch output and Steamworks libraries are never committed.
+*.mod
+*.mesh
+steam_api64.dll
+steam_appid.txt
