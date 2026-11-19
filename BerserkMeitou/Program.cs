@@ -59,6 +59,7 @@ var vanillaFemale = OgreMeshReader.Read(File.ReadAllBytes(ModFiles.Resolve(insta
 var ferneseBody = MeshEdits.FerneseBody(vanillaFemale, fernese);
 SimpleMeshWriter.WriteFile(ferneseBody, Path.Combine(output, PatchRecords.FerneseBodyMesh));
 Console.WriteLine($"{PatchRecords.FerneseBodyMesh}: {ferneseBody.SubMeshes[0].Vertices.Count} vertices");
+MetalGloss.Write(berserk, output);
 PartMap.Write(ferneseBody, femaleSkeleton, Path.Combine(output, PartMap.FileName));
 
 SkinTones.Write(Path.Combine(berserk, "editor_data_Patriot.xml"), Path.Combine(output, SkinTones.FileName));

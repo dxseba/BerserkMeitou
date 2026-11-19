@@ -7,6 +7,7 @@ A patch for the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2217
 [*][b]Lady Farnese's armour can be taken off.[/b] It was modelled onto her body. She now has a Greenlander body with her own face, and her armour is three items: Holy Iron Chain Knight Armour, Tassets and Greaves. Each hides the skin it covers, worn alone or together, and follows her size.
 [*][b]Capes fixed.[/b] Farnese's cape shows its purple lining; the hole in the Berserk cape is closed.
 [*][b]Gear at the base game's top tier.[/b] Every armour copies the stats of the best vanilla piece for its slot (Crab Armour for the Berserk Armour, Samurai for the rest) instead of BERSERK's far stronger values. All three characters start in Masterwork armour; Dragon Slayer and Farnese's rapier are Meitou grade.
+[*][b]Plate looks like metal in MeitouClient.[/b] The armour textures carry a painted gloss on their bare steel, which MeitouClient renders as metal; cloth, leather and skin stay matte.
 [*]Pale skin, slim build and fuller figure for Farnese; fixed descriptions and skin files.
 [/list]
 

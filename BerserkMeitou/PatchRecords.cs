@@ -46,6 +46,8 @@ static class PatchRecords
         foreach (var (armour, armourStats) in GearStats.BerserkArmours) file.Records.Add(TopTier(armour, baseArmour[armourStats]));
         foreach (var (maker, model) in GearStats.Makers) file.Records.Add(GearStats.MeitouMaker(maker, model));
         file.Records.Add(GearStats.Rapier());
+
+        foreach (var (material, texture) in MetalMaterials) file.Records.Add(GlossyMaterial(material, texture));
         return file;
     }
 
@@ -218,12 +220,27 @@ static class PatchRecords
     static FcsRecord FerneseArmourMaterial()
     {
         var r = new FcsRecord { Type = (int)FcsRecordType.MATERIAL_SPECS_CLOTHING, Name = "Fernese Armour MAT", StringId = FerneseArmourMatId, Flags = NewFlags };
-        r.Filenames["texture map"] = @".\mods\BERSERK\FerneseBODDIFF.dds";
+        r.Filenames["texture map"] = $@".\mods\{ModName}\FerneseBODMetal.dds";
         r.Filenames["normal map"] = @".\mods\BERSERK\AnyNORM.dds";
         r.Ints["material type"] = 2;
         r.Floats["paint factor 1"] = 1;
         r.Floats["paint factor 2"] = 1;
         r.Floats["specular mult"] = 1;
+        return r;
+    }
+
+    /// <summary>BERSERK's armour materials (Mercenary, Berserk Armour, Berserk Helm) and the <see cref="MetalGloss"/> copy each one takes.</summary>
+    static readonly (string Material, string Texture)[] MetalMaterials =
+    [
+        ("5008453-BERSERK.mod", "GUTSArmourMetal.dds"),
+        ("5008464-BERSERK.mod", "BerserkarmourMetal.dds"),
+        ("5008467-BERSERK.mod", "BerserkhelmetMetal.dds"),
+    ];
+
+    static FcsRecord GlossyMaterial(string material, string texture)
+    {
+        var r = Modify(FcsRecordType.MATERIAL_SPECS_CLOTHING, material);
+        r.Filenames["texture map"] = $@".\mods\{ModName}\{texture}";
         return r;
     }
 
