@@ -48,6 +48,7 @@ static class PatchRecords
         file.Records.Add(GearStats.Rapier());
 
         foreach (var (material, texture) in MetalMaterials) file.Records.Add(GlossyMaterial(material, texture));
+        file.Records.Add(DarkLashes());
         return file;
     }
 
@@ -241,6 +242,15 @@ static class PatchRecords
     {
         var r = Modify(FcsRecordType.MATERIAL_SPECS_CLOTHING, material);
         r.Filenames["texture map"] = $@".\mods\{ModName}\{texture}";
+        return r;
+    }
+
+    /// <summary>Fernese Hair 1 with <see cref="LashTexture"/>'s copy, so her eyelashes are black to the tips.</summary>
+    static FcsRecord DarkLashes()
+    {
+        var r = Modify(FcsRecordType.ATTACHMENT, "5008443-BERSERK.mod");
+        r.Filenames["texture map"] = $@".\mods\{ModName}\{LashTexture.Copy}";
+        r.Filenames["texture map female"] = $@".\mods\{ModName}\{LashTexture.Copy}";
         return r;
     }
 

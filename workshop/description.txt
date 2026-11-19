@@ -8,7 +8,7 @@ A patch for the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2217
 [*][b]Capes fixed.[/b] Farnese's cape shows its purple lining; the hole in the Berserk cape is closed.
 [*][b]Gear at the base game's top tier.[/b] Every armour copies the stats of the best vanilla piece for its slot (Crab Armour for the Berserk Armour, Samurai for the rest) instead of BERSERK's far stronger values. All three characters start in Masterwork armour; Dragon Slayer and Farnese's rapier are Meitou grade.
 [*][b]Plate looks like metal in MeitouClient.[/b] The armour textures carry a painted gloss on their bare steel, which MeitouClient renders as metal; cloth, leather and skin stay matte.
-[*]Pale skin, slim build and fuller figure for Farnese; fixed descriptions and skin files.
+[*]Pale skin, slim build and fuller figure for Farnese; black eyelashes to the tips; fixed descriptions and skin files.
 [/list]
 
 [h2]Requirements and load order[/h2]
