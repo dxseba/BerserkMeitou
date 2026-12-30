@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><ImplicitUsings>enable</ImplicitUsings></PropertyGroup><ItemGroup><Reference Include="$(MeitouClientRoot)src/Meitou.Game/bin/Release/net11.0/Meitou*.dll" Private="false"/></ItemGroup><ItemGroup><None Update="meitou.json;BerserkMeitou.translation" CopyToOutputDirectory="PreserveNewest" /></ItemGroup></Project>
