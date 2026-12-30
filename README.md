@@ -1,3 +1,9 @@
+# [MeitouClient] - BERSERK Patch
+
+**[Report a bug or suggest a fix](https://github.com/dxseba/BerserkMeitou/issues/new) · [Open issues](https://github.com/dxseba/BerserkMeitou/issues) · [Submit a pull request](https://github.com/dxseba/BerserkMeitou/compare)**
+
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3842453141)
+
 # BerserkMeitou
 
 Generator for a data patch over the BERSERK workshop mod (Guts and Lady Fernese, workshop 2217031107). It reads the user's own copy

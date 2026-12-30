@@ -64,7 +64,7 @@ static class GearStats
     /// <summary>A maker whose model is made at level 100 (Meitou; BERSERK's were 40).</summary>
     public static FcsRecord MeitouMaker(string maker, string model) => new FcsRecord
     {
-        Type = (int)FcsRecordType.WEAPON_MANUFACTURER,
+        Type = (int)FcsRecordType.WeaponManufacturer,
         StringId = maker,
         Flags = 0x80000001,
     }.With(r => r.References["weapon models"] = [new FcsReference(model, 100, 100, 0)]);
@@ -75,7 +75,7 @@ static class GearStats
     /// </summary>
     public static FcsRecord Rapier() => new FcsRecord
     {
-        Type = (int)FcsRecordType.WEAPON,
+        Type = (int)FcsRecordType.Weapon,
         StringId = "5008446-BERSERK.mod",
         Flags = 0x80000001,
     }.With(r =>

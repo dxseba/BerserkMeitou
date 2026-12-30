@@ -56,7 +56,7 @@ static class PatchRecords
     {
         var r = new FcsRecord
         {
-            Type = (int)FcsRecordType.LIMB_REPLACEMENT,
+            Type = (int)FcsRecordType.LimbReplacement,
             Name = "Guts's Iron Arm (left)",
             StringId = IronArmId,
             Flags = NewFlags,
@@ -109,7 +109,7 @@ static class PatchRecords
     /// <summary>Takes the arm off the clothing list and fits it as a robot limb instead (CHARACTER <c>robot limbs</c>: v0 level, v1 weight).</summary>
     static FcsRecord FitIronArm(string characterId)
     {
-        var r = Modify(FcsRecordType.CHARACTER, characterId);
+        var r = Modify(FcsRecordType.Character, characterId);
         r.References["clothing"] = [FcsReference.Removed(OldArmArmour)];
         r.References["robot limbs"] = [new FcsReference(IronArmId, 100, 100, 0)];
         GearStats.Masterwork(r);
@@ -118,7 +118,7 @@ static class PatchRecords
 
     static FcsRecord LinedCape()
     {
-        var r = Modify(FcsRecordType.CONTAINER, FerneseCape);
+        var r = Modify(FcsRecordType.Container, FerneseCape);
         r.Filenames["mesh"] = $@".\mods\{ModName}\{CapeMesh}";
         r.Filenames["mesh female"] = $@".\mods\{ModName}\{CapeMesh}";
         return r;
@@ -126,7 +126,7 @@ static class PatchRecords
 
     static FcsRecord CapeDescription()
     {
-        var r = Modify(FcsRecordType.CONTAINER, BerserkCape);
+        var r = Modify(FcsRecordType.Container, BerserkCape);
         r.Strings["description"] = "A tattered black cape, worn over the Berserker armour.";
         r.Filenames["mesh"] = $@".\mods\{ModName}\{BerserkCapeMesh}";
         r.Filenames["mesh female"] = $@".\mods\{ModName}\{BerserkCapeMesh}";
@@ -139,7 +139,7 @@ static class PatchRecords
     /// </summary>
     static FcsRecord FerneseBody(IReadOnlyDictionary<string, string> humanSkin)
     {
-        var r = Modify(FcsRecordType.RACE, FerneseRace);
+        var r = Modify(FcsRecordType.Race, FerneseRace);
         r.Filenames["female mesh"] = $@".\mods\{ModName}\{FerneseBodyMesh}";
         r.Filenames["editor limits"] = $@".\mods\{ModName}\{SkinTones.FileName}";
         r.Filenames["part map female"] = $@".\mods\{ModName}\{PartMap.FileName}";
@@ -183,7 +183,7 @@ static class PatchRecords
     /// <summary>A piece as an ARMOUR: Berserk Armour's other fields, the defence and stats of the base game's best piece for its slot (<see cref="GearStats"/>), its own weight.</summary>
     static FcsRecord FerneseArmour(FcsRecord template, GameRecord stats, ArmourPiece piece)
     {
-        var r = new FcsRecord { Type = (int)FcsRecordType.ARMOUR, Name = piece.Name, StringId = piece.Id, Flags = NewFlags };
+        var r = new FcsRecord { Type = (int)FcsRecordType.Armour, Name = piece.Name, StringId = piece.Id, Flags = NewFlags };
         CopyFields(template, r);
         GearStats.CopyArmour(stats, r, weight: false);
 
@@ -212,7 +212,7 @@ static class PatchRecords
     /// <summary>A BERSERK armour with the defence and stats of the base game's best piece for its slot; its own weight, coverage, look and name.</summary>
     static FcsRecord TopTier(string armour, GameRecord stats)
     {
-        var r = Modify(FcsRecordType.ARMOUR, armour);
+        var r = Modify(FcsRecordType.Armour, armour);
         GearStats.CopyArmour(stats, r, weight: false);
         return r;
     }
@@ -220,7 +220,7 @@ static class PatchRecords
     /// <summary>Her old body texture on the armour. Its normal map is AnyNORM.dds: AnyNORMracespecial.dds has alpha below 0.6 everywhere, which a worn item clips away.</summary>
     static FcsRecord FerneseArmourMaterial()
     {
-        var r = new FcsRecord { Type = (int)FcsRecordType.MATERIAL_SPECS_CLOTHING, Name = "Fernese Armour MAT", StringId = FerneseArmourMatId, Flags = NewFlags };
+        var r = new FcsRecord { Type = (int)FcsRecordType.MaterialSpecsClothing, Name = "Fernese Armour MAT", StringId = FerneseArmourMatId, Flags = NewFlags };
         r.Filenames["texture map"] = $@".\mods\{ModName}\FerneseBODMetal.dds";
         r.Filenames["normal map"] = @".\mods\BERSERK\AnyNORM.dds";
         r.Ints["material type"] = 2;
@@ -240,7 +240,7 @@ static class PatchRecords
 
     static FcsRecord GlossyMaterial(string material, string texture)
     {
-        var r = Modify(FcsRecordType.MATERIAL_SPECS_CLOTHING, material);
+        var r = Modify(FcsRecordType.MaterialSpecsClothing, material);
         r.Filenames["texture map"] = $@".\mods\{ModName}\{texture}";
         return r;
     }
@@ -248,7 +248,7 @@ static class PatchRecords
     /// <summary>Fernese Hair 1 with <see cref="LashTexture"/>'s copy, so her eyelashes are black to the tips.</summary>
     static FcsRecord DarkLashes()
     {
-        var r = Modify(FcsRecordType.ATTACHMENT, "5008443-BERSERK.mod");
+        var r = Modify(FcsRecordType.Attachment, "5008443-BERSERK.mod");
         r.Filenames["texture map"] = $@".\mods\{ModName}\{LashTexture.Copy}";
         r.Filenames["texture map female"] = $@".\mods\{ModName}\{LashTexture.Copy}";
         return r;
@@ -256,7 +256,7 @@ static class PatchRecords
 
     static FcsRecord WearFerneseArmour()
     {
-        var r = Modify(FcsRecordType.CHARACTER, FerneseCharacter);
+        var r = Modify(FcsRecordType.Character, FerneseCharacter);
         r.References["clothing"] = [.. FerneseArmourPieces.Select(p => new FcsReference(p.Id, 1, 100, 0))];
         GearStats.Masterwork(r);
         return r;
